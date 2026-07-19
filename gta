@@ -1,0 +1,844 @@
+git@github.com:gideonogega1-svg/GTA.git```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier North — Creative Studio Landing Page</title>
+  <meta name="description" content="A refined creative studio website with bold typography, editorial layout, and immersive motion." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f5efe6;
+      --paper:#fbf7f1;
+      --ink:#161616;
+      --muted:#5f5a53;
+      --line:rgba(22,22,22,.12);
+      --accent:#a46a3a;
+      --accent-2:#264653;
+      --accent-3:#d8b48a;
+      --shadow:0 18px 60px rgba(22,22,22,.10);
+      --radius:24px;
+      --max:1280px;
+      --ease:cubic-bezier(.2,.8,.2,1);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:
+        radial-gradient(circle at top left, rgba(164,106,58,.10), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(38,70,83,.09), transparent 28%),
+        linear-gradient(180deg, #f8f2ea 0%, var(--bg) 100%);
+      color:var(--ink);
+      font-family:"Manrope", sans-serif;
+      line-height:1.5;
+      overflow-x:hidden;
+    }
+
+    ::selection{
+      background:var(--accent);
+      color:#fff;
+    }
+
+    .grain::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.055;
+      background-image:
+        radial-gradient(rgba(0,0,0,.55) .55px, transparent .6px);
+      background-size:10px 10px;
+      mix-blend-mode:multiply;
+      z-index:999;
+    }
+
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    .container{
+      width:min(calc(100% - 2rem), var(--max));
+      margin-inline:auto;
+    }
+
+    .reveal{
+      opacity:0;
+      transform:translateY(24px);
+      transition:opacity .8s var(--ease), transform .8s var(--ease);
+    }
+    .reveal.in-view{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    .stagger > *{
+      opacity:0;
+      transform:translateY(18px);
+      animation:rise .85s var(--ease) forwards;
+    }
+    .stagger > *:nth-child(1){animation-delay:.08s}
+    .stagger > *:nth-child(2){animation-delay:.18s}
+    .stagger > *:nth-child(3){animation-delay:.28s}
+    .stagger > *:nth-child(4){animation-delay:.38s}
+    .stagger > *:nth-child(5){animation-delay:.48s}
+    .stagger > *:nth-child(6){animation-delay:.58s}
+
+    @keyframes rise{
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    .site-header{
+      position:sticky;
+      top:0;
+      z-index:100;
+      backdrop-filter:blur(18px);
+      background:rgba(251,247,241,.72);
+      border-bottom:1px solid rgba(22,22,22,.08);
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      min-height:78px;
+      gap:1rem;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:.9rem;
+      font-weight:800;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      font-size:.88rem;
+    }
+
+    .brand-mark{
+      width:42px;
+      height:42px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:
+        conic-gradient(from 210deg, var(--accent), var(--accent-3), var(--accent-2), var(--accent));
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.45), 0 10px 25px rgba(38,70,83,.18);
+      color:#fff;
+      font-family:"Cormorant Garamond", serif;
+      font-size:1.25rem;
+      font-weight:700;
+    }
+
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:1.4rem;
+    }
+
+    .nav-links a{
+      position:relative;
+      font-size:.95rem;
+      color:var(--muted);
+    }
+
+    .nav-links a::after{
+      content:"";
+      position:absolute;
+      left:0;
+      bottom:-4px;
+      width:100%;
+      height:1px;
+      background:var(--ink);
+      transform:scaleX(0);
+      transform-origin:right;
+      transition:transform .35s var(--ease);
+    }
+
+    .nav-links a:hover::after{
+      transform:scaleX(1);
+      transform-origin:left;
+    }
+
+    .menu-btn{
+      display:none;
+      border:0;
+      background:transparent;
+      width:48px;
+      height:48px;
+      border-radius:14px;
+      cursor:pointer;
+    }
+
+    .menu-btn span{
+      display:block;
+      width:22px;
+      height:2px;
+      background:var(--ink);
+      margin:5px auto;
+      transition:.3s var(--ease);
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:.75rem;
+      min-height:52px;
+      padding:0 1.15rem;
+      border-radius:999px;
+      border:1px solid transparent;
+      font-weight:700;
+      letter-spacing:.01em;
+      cursor:pointer;
+      transition:transform .25s var(--ease), box-shadow .25s var(--ease), background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease);
+      will-change:transform;
+    }
+
+    .btn:hover{transform:translateY(-2px) scale(1.01)}
+    .btn:active{transform:translateY(0) scale(.985)}
+
+    .btn-primary{
+      background:var(--ink);
+      color:#fff;
+      box-shadow:0 12px 30px rgba(22,22,22,.14);
+    }
+    .btn-primary:hover{
+      background:var(--accent-2);
+      box-shadow:0 14px 36px rgba(38,70,83,.18);
+    }
+
+    .btn-secondary{
+      background:rgba(255,255,255,.42);
+      color:var(--ink);
+      border-color:rgba(22,22,22,.12);
+      backdrop-filter:blur(14px);
+    }
+    .btn-secondary:hover{
+      background:#fff;
+      border-color:rgba(22,22,22,.18);
+    }
+
+    .hero{
+      padding:clamp(2rem, 3vw, 3rem) 0 2rem;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:clamp(1.5rem, 3vw, 3rem);
+      align-items:end;
+      min-height:calc(100vh - 90px);
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:.6rem;
+      color:var(--muted);
+      font-size:.9rem;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      margin-bottom:1rem;
+    }
+
+    .eyebrow::before{
+      content:"";
+      width:34px;
+      height:1px;
+      background:var(--accent);
+    }
+
+    h1,h2,h3{
+      margin:0;
+      font-family:"Cormorant Garamond", serif;
+      line-height:.95;
+      font-weight:700;
+      letter-spacing:-.03em;
+    }
+
+    h1{
+      font-size:clamp(4rem, 10vw, 8rem);
+      max-width:9ch;
+    }
+
+    .hero-copy p{
+      max-width:56ch;
+      color:var(--muted);
+      font-size:clamp(1rem, 1.4vw, 1.16rem);
+      margin:1.3rem 0 2rem;
+    }
+
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:.85rem;
+      margin-bottom:2rem;
+    }
+
+    .hero-meta{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:1rem;
+      padding-top:1.2rem;
+      border-top:1px solid var(--line);
+      max-width:700px;
+    }
+
+    .hero-meta strong{
+      display:block;
+      font-size:1.35rem;
+      margin-bottom:.2rem;
+    }
+
+    .hero-meta span{
+      color:var(--muted);
+      font-size:.92rem;
+    }
+
+    .hero-visual{
+      position:relative;
+      min-height:620px;
+      display:grid;
+      align-items:stretch;
+    }
+
+    .visual-shell{
+      position:relative;
+      border-radius:32px;
+      overflow:hidden;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.42), rgba(255,255,255,.18)),
+        linear-gradient(135deg, #eadbc8 0%, #f6efe6 42%, #d7c1a8 100%);
+      border:1px solid rgba(22,22,22,.08);
+      box-shadow:var(--shadow);
+      min-height:100%;
+      isolation:isolate;
+    }
+
+    .visual-shell::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(130deg, transparent 0 42%, rgba(255,255,255,.6) 50%, transparent 58%),
+        repeating-linear-gradient(90deg, rgba(22,22,22,.03) 0 1px, transparent 1px 48px),
+        repeating-linear-gradient(0deg, rgba(22,22,22,.03) 0 1px, transparent 1px 48px);
+      opacity:.65;
+    }
+
+    .orb{
+      position:absolute;
+      border-radius:50%;
+      filter:blur(4px);
+      opacity:.9;
+    }
+
+    .orb.one{
+      width:220px;height:220px;
+      right:-30px;top:40px;
+      background:radial-gradient(circle at 35% 35%, #fff 0, #d8b48a 35%, #a46a3a 100%);
+    }
+    .orb.two{
+      width:180px;height:180px;
+      left:-30px;bottom:80px;
+      background:radial-gradient(circle at 35% 35%, #fff 0, #90a9b3 30%, #264653 100%);
+    }
+
+    .wireframe{
+      position:absolute;
+      inset:8% 7%;
+      border:1px solid rgba(22,22,22,.11);
+      border-radius:26px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      grid-template-rows:auto 1fr auto;
+      padding:1rem;
+      gap:1rem;
+      backdrop-filter:blur(8px);
+      background:rgba(251,247,241,.32);
+    }
+
+    .wire-top{
+      grid-column:1 / -1;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      color:var(--muted);
+      font-size:.85rem;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+    }
+
+    .wire-title{
+      align-self:end;
+      padding:0 .4rem .4rem 0;
+    }
+
+    .wire-title h2{
+      font-size:clamp(2.5rem, 5vw, 4.4rem);
+      max-width:6ch;
+    }
+
+    .wire-block{
+      align-self:start;
+      justify-self:end;
+      width:min(100%, 230px);
+      padding:1rem;
+      border-radius:20px;
+      background:rgba(255,255,255,.52);
+      border:1px solid rgba(22,22,22,.08);
+      box-shadow:0 10px 35px rgba(22,22,22,.08);
+    }
+
+    .wire-block p{
+      margin:0;
+      color:var(--muted);
+      font-size:.95rem;
+    }
+
+    .wire-footer{
+      grid-column:1 / -1;
+      display:flex;
+      justify-content:space-between;
+      align-items:end;
+      gap:1rem;
+    }
+
+    .sig{
+      font-family:"Cormorant Garamond", serif;
+      font-size:2rem;
+      color:var(--accent-2);
+      opacity:.85;
+    }
+
+    .section{
+      padding:clamp(4rem, 8vw, 7rem) 0;
+    }
+
+    .section-head{
+      display:grid;
+      grid-template-columns:.9fr 1.1fr;
+      gap:2rem;
+      align-items:end;
+      margin-bottom:2.2rem;
+    }
+
+    .section-head p{
+      margin:0;
+      color:var(--muted);
+      max-width:62ch;
+      justify-self:end;
+    }
+
+    .section-head h2{
+      font-size:clamp(2.7rem, 6vw, 5.2rem);
+      max-width:8ch;
+    }
+
+    .services-layout{
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:1rem;
+      align-items:start;
+    }
+
+    .services-list{
+      border-top:1px solid var(--line);
+    }
+
+    .service{
+      display:grid;
+      grid-template-columns:auto 1fr auto;
+      gap:1rem;
+      align-items:start;
+      padding:1.35rem 0;
+      border-bottom:1px solid var(--line);
+      transition:transform .25s var(--ease), color .25s var(--ease);
+    }
+
+    .service:hover{
+      transform:translateX(6px);
+    }
+
+    .service-index{
+      font-size:.82rem;
+      color:var(--muted);
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      padding-top:.35rem;
+    }
+
+    .service h3{
+      font-size:clamp(1.8rem, 3vw, 2.5rem);
+      margin-bottom:.35rem;
+    }
+
+    .service p{
+      margin:0;
+      color:var(--muted);
+      max-width:52ch;
+    }
+
+    .service-arrow{
+      font-size:1.5rem;
+      color:var(--accent);
+      transform:translateX(0);
+      transition:transform .25s var(--ease);
+      padding-top:.1rem;
+    }
+
+    .service:hover .service-arrow{
+      transform:translateX(6px);
+    }
+
+    .aside-panel{
+      position:sticky;
+      top:110px;
+      border-radius:28px;
+      padding:1.4rem;
+      background:rgba(255,255,255,.55);
+      border:1px solid rgba(22,22,22,.08);
+      backdrop-filter:blur(14px);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    .aside-panel::before{
+      content:"";
+      position:absolute;
+      inset:auto -10% -30% auto;
+      width:180px;
+      height:180px;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(164,106,58,.22), transparent 70%);
+    }
+
+    .mini-stage{
+      aspect-ratio:4/5;
+      border-radius:22px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.8), transparent 28%),
+        linear-gradient(160deg, #efe3d3, #dbc5a8 45%, #9f7b5b 100%);
+      position:relative;
+      overflow:hidden;
+      margin-bottom:1rem;
+      border:1px solid rgba(22,22,22,.08);
+    }
+
+    .mini-stage svg{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+    }
+
+    .aside-panel h3{
+      font-size:2rem;
+      margin-bottom:.5rem;
+    }
+
+    .aside-panel p{
+      margin:0 0 1.1rem;
+      color:var(--muted);
+    }
+
+    .process{
+      display:grid;
+      grid-template-columns:repeat(4, minmax(0,1fr));
+      gap:1rem;
+      align-items:start;
+    }
+
+    .process-step{
+      padding-top:1rem;
+      border-top:1px solid var(--line);
+    }
+
+    .process-step span{
+      display:inline-block;
+      margin-bottom:.7rem;
+      color:var(--accent);
+      font-size:.8rem;
+      text-transform:uppercase;
+      letter-spacing:.1em;
+    }
+
+    .process-step h3{
+      font-size:1.8rem;
+      margin-bottom:.4rem;
+    }
+
+    .process-step p{
+      margin:0;
+      color:var(--muted);
+    }
+
+    .statement{
+      padding:clamp(4rem, 8vw, 7rem) 0;
+    }
+
+    .statement-wrap{
+      position:relative;
+      border-radius:34px;
+      padding:clamp(2rem, 4vw, 3rem);
+      background:
+        linear-gradient(135deg, rgba(38,70,83,.98), rgba(22,22,22,.96)),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,0));
+      color:#f8f3ec;
+      overflow:hidden;
+      box-shadow:0 30px 80px rgba(22,22,22,.22);
+    }
+
+    .statement-wrap::before,
+    .statement-wrap::after{
+      content:"";
+      position:absolute;
+      border-radius:50%;
+      filter:blur(4px);
+      opacity:.45;
+    }
+
+    .statement-wrap::before{
+      width:280px;height:280px;
+      right:-80px;top:-80px;
+      background:radial-gradient(circle, rgba(216,180,138,.65), transparent 70%);
+    }
+
+    .statement-wrap::after{
+      width:220px;height:220px;
+      left:-60px;bottom:-60px;
+      background:radial-gradient(circle, rgba(164,106,58,.45), transparent 70%);
+    }
+
+    .statement-grid{
+      position:relative;
+      z-index:1;
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:2rem;
+      align-items:end;
+    }
+
+    .statement-grid h2{
+      font-size:clamp(3rem, 7vw, 6rem);
+      max-width:8ch;
+    }
+
+    .statement-grid p{
+      margin:0;
+      color:rgba(248,243,236,.8);
+      font-size:1.05rem;
+      max-width:54ch;
+    }
+
+    .footer{
+      padding:2rem 0 3rem;
+    }
+
+    .footer-bar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:1rem;
+      padding-top:1.2rem;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      font-size:.95rem;
+    }
+
+    .footer-links{
+      display:flex;
+      flex-wrap:wrap;
+      gap:1.2rem;
+    }
+
+    .footer-links a:hover{
+      color:var(--ink);
+    }
+
+    @media (max-width: 980px){
+      .hero-grid,
+      .section-head,
+      .services-layout,
+      .statement-grid{
+        grid-template-columns:1fr;
+      }
+
+      .hero-visual{
+        min-height:520px;
+      }
+
+      .section-head p{
+        justify-self:start;
+      }
+
+      .process{
+        grid-template-columns:repeat(2, minmax(0,1fr));
+      }
+
+      .aside-panel{
+        position:relative;
+        top:auto;
+      }
+    }
+
+    @media (max-width: 760px){
+      .nav-links{
+        position:absolute;
+        top:78px;
+        left:1rem;
+        right:1rem;
+        display:grid;
+        gap:.4rem;
+        padding:1rem;
+        background:rgba(251,247,241,.95);
+        border:1px solid rgba(22,22,22,.08);
+        border-radius:22px;
+        box-shadow:var(--shadow);
+        backdrop-filter:blur(18px);
+        transform-origin:top;
+        transform:scaleY(.85);
+        opacity:0;
+        pointer-events:none;
+        transition:.28s var(--ease);
+      }
+
+      .nav-links.open{
+        opacity:1;
+        transform:scaleY(1);
+        pointer-events:auto;
+      }
+
+      .nav-links .btn{
+        width:100%;
+        margin-top:.4rem;
+      }
+
+      .menu-btn{
+        display:block;
+      }
+
+      .hero{
+        padding-top:1rem;
+      }
+
+      .hero-meta{
+        grid-template-columns:1fr;
+      }
+
+      .wireframe{
+        inset:6%;
+        grid-template-columns:1fr;
+        grid-template-rows:auto auto 1fr auto;
+      }
+
+      .wire-block{
+        justify-self:start;
+      }
+
+      .process{
+        grid-template-columns:1fr;
+      }
+
+      .footer-bar{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+    }
+  </style>
+</head>
+<body class="grain">
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#top" class="brand" aria-label="Atelier North home">
+        <span class="brand-mark">A</span>
+        <span>Atelier North</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="btn btn-primary">Start a project</a>
+      </nav>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy stagger">
+          <div class="eyebrow">Independent Creative Studio</div>
+          <h1>Design that feels composed, not assembled.</h1>
+          <p>
+            We craft brand systems, digital experiences, and launch narratives for ambitious companies that want a sharper point of view. Editorial in structure, tactile in detail, and built to leave a lasting impression.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Book a discovery call</a>
+            <a href="#services" class="btn btn-secondary">Explore capabilities</a>
+          </div>
+
+          <div class="hero-meta" aria-label="Studio highlights">
+            <div>
+              <strong>12+</strong>
+              <span>Years shaping modern identities</span>
+            </div>
+            <div>
+              <strong>48</strong>
+              <span>Selected launches across culture & commerce</span>
+            </div>
+            <div>
+              <strong>Global</strong>
+              <span>Remote-first with boutique collaboration</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="visual-shell">
+            <div class="orb one"></div>
+            <div class="orb two"></div>
+
+            <div class="wireframe">
+              <div class="wire-top">
+                <span>New Collection</span>
+                <span>Identity / Web / Motion</span>
+              </div>
+
+              <div class="wire-title">
+                <h2>Built for brands with presence.</h2>
+              </div>
+
+              <div class="wire-block">
+                <p>
+                  Strategic clarity, visual restraint, and high-touch execution—designed to feel premium before a single word is read.
+                </p>
+              </div>
+
+              <div class="wire-footer">
+                <div class="sig">Studio Edition</div>
+                <a href="#about" class="btn btn-secondary">Our approach</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>What we build.</h2>
+          <p>
+            A focused offering for founders, cultural brands, and premium businesses that need more than surface-level polish. We shape the full expression—from narrative to interface—with a precise editori
